@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { BrowserFrame } from './BrowserFrame';
+import { StatsAndPlatforms } from './StatsAndPlatforms';
 
 export function Hero() {
   return (
@@ -39,6 +40,9 @@ export function Hero() {
 
         {/* Browser Frame Component */}
         <BrowserFrame />
+
+        {/* Stats and Platforms Component */}
+        <StatsAndPlatforms />
       </div>
     </section>
   );

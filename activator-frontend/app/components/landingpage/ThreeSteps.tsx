@@ -15,7 +15,7 @@ export function ThreeSteps() {
         {/* Steps Grid */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Step 1 */}
-          <div className="group relative w-full overflow-hidden rounded-2xl border border-zinc-200 bg-[#1F2937] p-5 transition-all hover:shadow-xl dark:border-zinc-800">
+          <div className="group relative w-full overflow-hidden rounded-2xl border border-zinc-200 bg-[#F1F5F9] p-5 transition-all hover:shadow-xl dark:border-zinc-800 dark:bg-[#1F2937]">
             {/* Step Label */}
             <div className="mb-3 inline-block rounded-lg bg-zinc-200 px-3 py-1 text-sm font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
               Step 1
@@ -44,7 +44,7 @@ export function ThreeSteps() {
           </div>
 
           {/* Step 2 */}
-          <div className="group relative w-full overflow-hidden rounded-2xl border border-zinc-200 bg-[#1F2937] p-5 transition-all hover:shadow-xl dark:border-zinc-800">
+          <div className="group relative w-full overflow-hidden rounded-2xl border border-zinc-200 bg-[#F1F5F9] p-5 transition-all hover:shadow-xl dark:border-zinc-800 dark:bg-[#1F2937]">
             {/* Step Label */}
             <div className="mb-3 inline-block rounded-lg bg-zinc-200 px-3 py-1 text-sm font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
               Step 2
@@ -73,7 +73,7 @@ export function ThreeSteps() {
           </div>
 
           {/* Step 3 - Full Width */}
-          <div className="group relative col-span-1 w-full overflow-hidden rounded-2xl border border-zinc-200 bg-[#1F2937] p-5 transition-all hover:shadow-xl dark:border-zinc-800 lg:col-span-2">
+          <div className="group relative col-span-1 w-full overflow-hidden rounded-2xl border border-zinc-200 bg-[#F1F5F9] p-5 transition-all hover:shadow-xl dark:border-zinc-800 dark:bg-[#1F2937] lg:col-span-2">
             <div className="flex flex-col gap-5 lg:flex-row lg:items-center">
               {/* Left Side - Text Content */}
               <div className="flex-1">

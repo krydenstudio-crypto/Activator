@@ -35,7 +35,7 @@ export function SecurityTransparency() {
         {/* Features Grid */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {/* Card 1: Advanced Verification */}
-          <div className="group relative overflow-hidden rounded-2xl border border-zinc-200 bg-[#1F2937] p-6 transition-all hover:shadow-xl dark:border-zinc-800">
+          <div className="group relative overflow-hidden rounded-2xl border border-zinc-200 bg-[#F1F5F9] p-6 transition-all hover:shadow-xl dark:border-zinc-800 dark:bg-[#1F2937]">
             {/* Icon - Top Center */}
             <div className="flex justify-center">
               <div className="h-32 w-32">
@@ -59,7 +59,7 @@ export function SecurityTransparency() {
           </div>
 
           {/* Card 2: Anti-Bot Protection */}
-          <div className="group relative overflow-hidden rounded-2xl border border-zinc-200 bg-[#1F2937] p-6 transition-all hover:shadow-xl dark:border-zinc-800">
+          <div className="group relative overflow-hidden rounded-2xl border border-zinc-200 bg-[#F1F5F9] p-6 transition-all hover:shadow-xl dark:border-zinc-800 dark:bg-[#1F2937]">
             {/* Icon - Top Center */}
             <div className="flex justify-center">
               <div className="h-32 w-32">
@@ -83,7 +83,7 @@ export function SecurityTransparency() {
           </div>
 
           {/* Card 3: Transparent Pools - Centered Below */}
-          <div className="group relative col-span-1 mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-zinc-200 bg-[#1F2937] p-6 transition-all hover:shadow-xl dark:border-zinc-800 md:col-span-2">
+          <div className="group relative col-span-1 mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-zinc-200 bg-[#F1F5F9] p-6 transition-all hover:shadow-xl dark:border-zinc-800 dark:bg-[#1F2937] md:col-span-2">
             {/* Icon - Top Center */}
             <div className="flex justify-center">
               <div className="h-32 w-32">

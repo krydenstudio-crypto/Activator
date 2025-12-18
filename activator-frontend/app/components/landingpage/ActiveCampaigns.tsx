@@ -38,7 +38,7 @@ export function ActiveCampaigns() {
           {campaigns.map((campaign) => (
             <div
               key={campaign.id}
-              className="group relative overflow-hidden rounded-2xl border border-zinc-200 bg-[#1F2937] p-6 transition-all hover:shadow-xl dark:border-zinc-700"
+              className="group relative overflow-hidden rounded-2xl border border-zinc-200 bg-[#F1F5F9] p-6 transition-all hover:shadow-xl dark:border-zinc-700 dark:bg-[#1F2937]"
             >
               {/* Top Row - Live Tag and Timer */}
               <div className="mb-4 flex items-center justify-between">

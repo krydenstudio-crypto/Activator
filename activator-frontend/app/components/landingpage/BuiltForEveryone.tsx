@@ -61,7 +61,7 @@ export function BuiltForEveryone() {
         </div>
 
         {/* Main Content Card */}
-        <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-[#1F2937] dark:border-zinc-600">
+        <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-[#F1F5F9] dark:border-zinc-600 dark:bg-[#1F2937]">
           <div className="flex flex-col lg:flex-row">
             {/* Left Side - Text Content */}
             <div className="flex-1 p-8 lg:p-12">

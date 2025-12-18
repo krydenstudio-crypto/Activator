@@ -35,7 +35,7 @@ export function FAQ() {
           {faqs.map((faq) => (
             <div
               key={faq.id}
-              className="overflow-hidden rounded-2xl border border-zinc-200 bg-[#1F2937] p-6 dark:border-zinc-800"
+              className="overflow-hidden rounded-2xl border border-zinc-200 bg-[#F1F5F9] p-6 dark:border-zinc-800 dark:bg-[#1F2937]"
             >
               {/* Question */}
               <h3 className="mb-3 text-xl font-bold text-zinc-900 dark:text-white sm:text-2xl">

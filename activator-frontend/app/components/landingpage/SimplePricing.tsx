@@ -12,7 +12,7 @@ export function SimplePricing() {
         </h2>
 
         {/* Pricing Card */}
-        <div className="mb-8 overflow-hidden rounded-2xl border border-zinc-200 bg-[#1F2937] p-8 dark:border-zinc-800 sm:p-12">
+        <div className="mb-8 overflow-hidden rounded-2xl border border-zinc-200 bg-[#F1F5F9] p-8 dark:border-zinc-800 dark:bg-[#1F2937] sm:p-12">
           {/* Percentage */}
           <div className="mb-4 text-center text-5xl font-bold text-zinc-900 dark:text-white sm:text-6xl lg:text-7xl">
             10%

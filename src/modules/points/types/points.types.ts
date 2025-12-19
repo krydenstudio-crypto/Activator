@@ -1,0 +1,6 @@
+export enum PointSource {
+  DAILY_GAME = "DAILY_GAME",
+  TASK_COMPLETION = "TASK_COMPLETION",
+  REFERRAL = "REFERRAL",
+  ADMIN = "ADMIN",
+}

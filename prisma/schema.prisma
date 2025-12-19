@@ -1,0 +1,148 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+enum UserRole {
+  USER
+  PROJECT
+  ADMIN
+}
+
+enum CampaignType {
+  SINGLE_POST
+  ACCOUNT
+  REFERRAL
+  AMBASSADOR
+}
+
+enum CampaignStatus {
+  DRAFT
+  ACTIVE
+  ENDED
+}
+
+enum TaskType {
+  JOIN_TELEGRAM
+  JOIN_DISCORD
+  LIKE
+  REPOST
+  COMMENT
+  FOLLOW
+  REFERRAL
+}
+
+model User {
+  id             String   @id @default(uuid())
+  email          String   @unique
+  passwordHash   String
+  role           UserRole @default(USER)
+  points         Int      @default(0)
+  referralCode   String   @unique
+  createdAt      DateTime @default(now())
+
+  projects       Project[]
+  taskCompletions TaskCompletion[]
+  pointsLedger   PointsLedger[]
+  referralsMade  Referral[] @relation("Referrer")
+  referralsRecv  Referral[] @relation("Referred")
+  dailyGameLogs  DailyGameLog?
+  ambassadorStat AmbassadorStat?
+}
+
+model Project {
+  id        String   @id @default(uuid())
+  ownerId   String
+  name      String
+  description String?
+  createdAt DateTime @default(now())
+
+  owner     User     @relation(fields: [ownerId], references: [id])
+  campaigns Campaign[]
+}
+
+model Campaign {
+  id          String         @id @default(uuid())
+  projectId  String
+  type        CampaignType
+  status      CampaignStatus @default(DRAFT)
+  rewardPool  Int
+  startDate   DateTime
+  endDate     DateTime
+  createdAt   DateTime       @default(now())
+
+  project     Project        @relation(fields: [projectId], references: [id])
+  tasks       Task[]
+  completions TaskCompletion[]
+}
+
+model Task {
+  id          String   @id @default(uuid())
+  campaignId String
+  type        TaskType
+  points      Int
+
+  campaign    Campaign @relation(fields: [campaignId], references: [id])
+  completions TaskCompletion[]
+}
+
+model TaskCompletion {
+  id         String   @id @default(uuid())
+  userId     String
+  taskId     String
+  campaignId String
+  verified   Boolean  @default(false)
+  completedAt DateTime @default(now())
+
+  user     User     @relation(fields: [userId], references: [id])
+  task     Task     @relation(fields: [taskId], references: [id])
+  campaign Campaign @relation(fields: [campaignId], references: [id])
+
+  @@unique([userId, taskId])
+}
+
+model PointsLedger {
+  id        String   @id @default(uuid())
+  userId    String
+  source    String
+  sourceId  String?
+  points    Int
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+model DailyGameLog {
+  id           String   @id @default(uuid())
+  userId       String   @unique
+  lastPlayedAt DateTime
+  pointsEarned Int
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+model Referral {
+  id              String   @id @default(uuid())
+  referrerId      String
+  referredUserId  String
+  code            String
+  createdAt       DateTime @default(now())
+
+  referrer User @relation("Referrer", fields: [referrerId], references: [id])
+  referred User @relation("Referred", fields: [referredUserId], references: [id])
+}
+
+model AmbassadorStat {
+  id                    String   @id @default(uuid())
+  userId                String   @unique
+  campaignsParticipated Int      @default(0)
+  tasksCompleted        Int      @default(0)
+  rank                  Int?
+
+  user User @relation(fields: [userId], references: [id])
+}
